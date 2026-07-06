@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-steward-navy: #1a1a2e;
+  --color-steward-deep: #16213e;
+  --color-steward-gold: #c9a84c;
+  --color-steward-gold-light: #f0d78c;
+  --color-steward-cream: #faf8f5;
+  --color-steward-warm: #f5ede4;
+  --color-steward-charcoal: #2d2d3a;
+  --color-steward-slate: #6b7280;
+  --font-family-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    @apply bg-steward-cream text-steward-navy antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-steward-gold/30 text-steward-navy;
+  }
+}
+
+/* Animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+.delay-200 {
+  animation-delay: 0.2s;
+}
+.delay-300 {
+  animation-delay: 0.3s;
+}
+.delay-400 {
+  animation-delay: 0.4s;
+}
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  @apply bg-gradient-to-r from-steward-navy via-steward-gold to-steward-navy bg-clip-text text-transparent;
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Glass morphism card */
+.glass-card {
+  @apply border border-white/30 bg-white/70 shadow-xl backdrop-blur-md;
+}
+
+/* Premium underline decoration */
+.premium-underline {
+  background-image: linear-gradient(120deg, #c9a84c 0%, #f0d78c 50%, #c9a84c 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+  background-position: 0 100%;
+}
